@@ -1,0 +1,32 @@
+name: PR judge
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.15.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        env:
+          HUSKY: "0"
+      - name: Verify PR conventions from local event data
+        run: |
+          git log -1 --format=%B > "$RUNNER_TEMP/pr-commit.txt"
+          node scripts/verify-pr-conventions.mjs --event "$GITHUB_EVENT_PATH" --commit-file "$RUNNER_TEMP/pr-commit.txt"
+      - run: pnpm check
+      - run: pnpm test:smoke
+      - run: pnpm build-storybook

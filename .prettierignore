@@ -1,0 +1,10 @@
+dist
+storybook-static
+coverage
+.astro
+node_modules
+pnpm-lock.yaml
+
+# Local indexes and harness caches
+.codegraph
+.atl

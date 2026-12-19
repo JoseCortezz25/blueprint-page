@@ -1,0 +1,92 @@
+{
+  "web_structure": {
+    "header": {
+      "name": "Primary navigation",
+      "dimensions_and_style": {
+        "height": "64px",
+        "background": "background token",
+        "bottom_border": "1px solid border token",
+        "side_margins": "16px mobile, 32px desktop"
+      },
+      "elements": [
+        {
+          "type": "Navigation link",
+          "position": "Right",
+          "text": "Contact",
+          "general_style": {
+            "background": "transparent",
+            "text_color": "foreground token",
+            "dimensions": "44px minimum touch height",
+            "padding": "8px 12px",
+            "typography": "Inherited body font, 16px/24px",
+            "border_radius": "radius-md token"
+          }
+        }
+      ]
+    },
+    "hero_section": {
+      "name": "Introduction",
+      "dimensions_and_style": {
+        "height": "Content-driven",
+        "width": "Full width with centered content",
+        "background": {
+          "type": "Solid color",
+          "description": "background token"
+        }
+      },
+      "content": {
+        "text_column": {
+          "width": "Full mobile, half desktop",
+          "left_spacing": "0",
+          "inner_padding": "24px",
+          "title": {
+            "text": "Make room for better work",
+            "typography": "heading font, responsive size"
+          },
+          "button": "Contact link using primary button style"
+        },
+        "decorative_image": {
+          "type": "None",
+          "dimensions": "Not applicable",
+          "position": "Not applicable"
+        }
+      }
+    },
+    "form": {
+      "name": "Contact",
+      "structure": "Single column",
+      "headers": {
+        "title": "Start a conversation",
+        "title_typography": "heading font",
+        "description": "Tell us what you need.",
+        "description_typography": "body font"
+      },
+      "input_fields": {
+        "list": ["Email", "Message"],
+        "style": {
+          "label": "foreground token, explicit visible label",
+          "field": "background token, 1px solid input token, radius-md",
+          "vertical_spacing": "16px"
+        }
+      },
+      "functionality": "Required-field and email validation; submission destination and success behavior are Unspecified.",
+      "submit_button": "Send message; primary button style"
+    },
+    "footer": {
+      "name": "Site footer",
+      "background": "background token",
+      "sections": [
+        {
+          "name": "Navigation",
+          "elements": ["Contact link"]
+        },
+        {
+          "name": "Legal",
+          "text": "Legal copy is Unspecified",
+          "top_separator": "1px solid border token",
+          "vertical_padding": "24px"
+        }
+      ]
+    }
+  }
+}

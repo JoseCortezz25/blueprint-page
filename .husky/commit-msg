@@ -1,0 +1,2 @@
+node scripts/verify-conventions.mjs --message "$1" || exit 1
+pnpm exec commitlint --edit "$1"

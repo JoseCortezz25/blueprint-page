@@ -1,0 +1,2 @@
+node scripts/verify-conventions.mjs --branch "$(git branch --show-current)" || exit 1
+pnpm check
